@@ -1,0 +1,55 @@
+#  Setup the Bastion EC2
+
+● Launch an EC2 instance in AWS, naming it "ocp-bastion" and selecting the appropriate Red Hat Enterprise Linux 9 (HVM), SSD Volume Type AMI. Choose the "t2.large" instance type.
+
+● During the launch configuration, save the pull secret to a file named "/home/ec2-user/pull-secret.txt" for later use in OpenShift installation.
+
+● Install necessary packages such as ansible-core, wget, podman, jq, golang, unzip, bind-utils, openssl-devel, git, and yum-utils using the command 'sudo dnf install -y <package-name>'.
+
+● Download 'oc', 'openshift-install', and 'aws-cli' using the command 'wget https://mirror.openshift.com/pub/openshift-v4/x86_64/client/4.x/openshift-install-linux.tar.gz' and extract it.
+
+● Use 'ccoctl' to create an IAM identity provider named 'ocp-cluster-sts' with the provided public key file.
+
+● Set up a graphical user interface and VNC access by installing the "Server with GUI" group and 'tigervnc' packages, creating a 'vncuser', and configuring the VNC server service.#  Setup the Bastion EC2
+
+## Setup the Bastion EC2
+
+In this section, we will guide you through setting up the Bastion EC2 instance on AWS, which will serve as a secure entry point to your OpenShift cluster.
+
+### Prerequisites
+
+Before proceeding, ensure that you have completed the following tasks:
+
+1. Provisioned an AWS Blank Environment.
+2. Deployed Virtual Private Cloud (VPC) resources.
+3. Created IAM policies and roles for the OpenShift installer.
+4. Deployed an EC2 Jump Host.
+
+### Step 1: Launch EC2 Instance
+
+1. Navigate to the EC2 Dashboard in your AWS Management Console.
+2. Click on "Launch Instance" from the Summary page on the right side.
+3. Provide a name for the EC2 Instance, for example, "ocp-bastion".
+4. Under "Application and OS Images (Amazon Machine Image)", select "Red Hat" and then "Red Hat Enterprise Linux 9 (HVM), SSD Volume Type".
+5. Choose "t2.large" under "Instance Type".
+6. Click on "Next: Permissions".
+7. Select "Create a new IAM role" with the AWS service that will use this role as "EC2".
+8. Provide the IAM role name, for instance, "openshift-bastion-role", and click "Next: Tags".
+9. (Optional) Add metadata tags if needed, then click "Next: Configure Security Group".
+10. Create a new security group or select an existing one, ensuring that SSH (Port 22) and other necessary ports are open.
+11. Review the settings and click "Launch".
+12. Select an existing key pair or create a new one, then click "Launch Instances".
+
+### Step 2: Connect to the Bastion EC2
+
+Once the instance is up and running, connect to it using SSH:
+
+```bash
+ssh -i <path_to_your_private_key> ec2-user@<public_ip>
+```
+
+Replace `<path_to_your_private_key>` with the path to the private key file you downloaded earlier and `<public_ip>` with the public IP address of the EC2 instance, which can be found in the AWS console.
+
+### Step 3: Install Required Packages
+
+After connecting to the B

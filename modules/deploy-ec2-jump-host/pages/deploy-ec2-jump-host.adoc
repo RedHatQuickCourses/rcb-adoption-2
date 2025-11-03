@@ -1,0 +1,56 @@
+#  Deploy EC2 Jump Host
+
+● In this chapter, you will learn to deploy an EC2 Jump Host, which serves as a secure intermediary for accessing other resources in the AWS environment.
+
+● Begin by navigating to the EC2 service in the AWS Management Console.
+
+● Click on "Advanced Details" and select the "openshift-bastion-role" under "IAM instance profile".
+
+● Proceed to launch the instance from the Summary page on the right side.
+
+● Once the instance is up and running, establish an SSH connection using the private key downloaded earlier. The public IP of the instance can be found in the AWS console after clicking on the instance.
+
+● The command to SSH into the instance is: `ssh -i <path to the private key> ec2-user@<public ip>`
+
+● After successfully connecting, copy and save the pull secret to a file named `/home/ec2-user/pull-secret.txt` by visiting <https://console.redhat.com/openshift/install/pull-secret>. Keep this pull secret available for later use.#  Deploy EC2 Jump Host
+
+== Deploy EC2 Jump Host
+
+In this section, we will deploy an EC2 instance that will serve as a jump host to access the private OpenShift cluster. This process involves the following steps:
+
+### Chapter 4: Deploy EC2 Jump Host
+
+1. **Access AWS Management Console**:
+   - In the AWS Management Console, search for "EC2" and click on it.
+
+2. **Choose an Amazon Machine Image (AMI)**:
+   - Click on "Advanced Details".
+   - Under "IAM instance profile", choose the "openshift-jump-role" that you created earlier.
+   - Click on "Launch Instance" from the Summary page on the right side.
+
+3. **Configure Instance Details**:
+   - Give a name for the EC2 instance, for example, "ocp-jump".
+   - Select "Amazon Linux 2 AMI (HVM), SSD Volume Type" under "Amazon Machine Image (AMI)".
+   - Choose "t2.large" under "Instance Type".
+
+4. **Add Storage (if necessary)**:
+   - Adjust the storage settings according to your needs. For most cases, the default settings should suffice.
+
+5. **Add Tags (optional)**:
+   - Add metadata tags to the instance for better organization and identification.
+
+6. **Configure Security Group**:
+   - Create a new security group or select an existing one. Ensure that the following ports are open:
+     - SSH (Port 22) from your IP address (for secure access).
+     - Other ports as required by your OpenShift cluster (e.g., 6443 for the OpenShift API).
+
+7. **Review and Launch**:
+   - Review the instance configuration and launch the instance.
+
+8. **Create or Select a Key Pair**:
+   - If you don't have a key pair, create a new one. If you already have one, select it from the list. This key pair will be used to securely connect to your jump host.
+
+9. **Launch Instance**:
+   - Once everything is set, click on "Launch" to start the instance.
+
+After the instance is up and running, proceed to the next section to set it up as a bastion host for your OpenShift cluster. Remember to keep the private key file secure, as it is essential for accessing your jump host.

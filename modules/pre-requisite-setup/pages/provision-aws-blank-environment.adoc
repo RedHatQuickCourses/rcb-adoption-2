@@ -1,0 +1,65 @@
+#  Provision AWS Blank Environment
+
+## Provision AWS Blank Environment
+
+### Objective:
+In this section, you will learn how to provision an AWS blank environment for deploying OpenShift Container Platform (OCP).
+
+### Prerequisites:
+
+1. An active AWS account with necessary permissions.
+2. The AWS CLI installed and configured with your credentials.
+3. `oc` and `aws` binaries in your PATH.
+
+### Steps:
+
+1. **Login to demo.redhat.com using sso**
+
+    - Visit [demo.redhat.com](https://demo.redhat.com) and log in using your Single Sign-On (SSO) credentials.
+
+2. **Order AWS Blank Open Environment**
+
+    - Within the catalog of demo.redhat.com, search for "AWS Blank Open Environment" and click on it.
+    - Click on "Order".
+
+3. **Download Required Binaries**
+
+    - Download the OpenShift client (`openshift-client-linux.tar.gz`) and AWS CLI (`awscli-exe-linux-x86_64.zip`) from the provided links:
+
+    ```
+    https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/4.18.20/openshift-client-linux.tar.gz
+    https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+    ```
+
+    - Unarchive them using the following commands:
+
+    ```bash
+    tar -xzvf openshift-client-linux.tar.gz
+    tar -xzvf awscli-exe-linux-x86_64.zip
+    ```
+
+4. **Install AWS CLI**
+
+    - Install the AWS CLI by running:
+
+    ```bash
+    sudo ./aws/install
+    ```
+
+5. **Create Directories**
+
+    - Create directories `install-dir` and `sts`:
+
+    ```bash
+    mkdir install-dir sts
+    ```
+
+6. **Extract ccoctl**
+
+    - Extract `ccoctl` from the OpenShift release image:
+
+    ```bash
+    cd /home/ec2-user/sts
+    RELEASE_IMAGE=$(/home/ec2-user/openshift-install version | awk '/release image/{print $3}')
+    echo $RELEASE_IMAGE
+    CCO_IMAGE=$(oc adm release info --image-for='

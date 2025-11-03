@@ -1,0 +1,5 @@
+#  Pre-requisite setup
+
+● **Provision AWS Blank Environment**: This involves creating a new Amazon Web Services (AWS) environment from scratch, ensuring it's devoid of any pre-existing configurations or resources. This setup serves as a clean slate for deploying OpenShift Container Platform (OCP) on AWS.
+
+● **Deploy VPC Resources**: Virtual Private Cloud (VPC) resources are set up within the provisioned AWS environment. This includes configuring subnets, route tables, internet gateways, and network access control lists (NACLs) to establish a secure and isolated network for OCP deployment.

@@ -1,0 +1,31 @@
+#  Create IAM Role
+
+**Create IAM Role**
+
+After creating the necessary IAM policies, the next step is to attach these policies to an IAM role. This role will subsequently be associated with the EC2 instance jump host that will be deployed in the following chapter.
+
+1. **Navigate to IAM Roles:**
+   From the AWS IAM Console, navigate to the "Roles" section and click on "Create role."
+
+2. **Select Trusted Entity Type:**
+   Under "Trusted entity type," select "AWS Service."
+
+3. **Choose Use Case:**
+   From the dropdown for "Use case," select "EC2." Click on the "EC2" radio button from "Choose a use case for the specified service."
+
+4. **Next Step:**
+   Click "Next" to proceed to the next screen.
+
+5. **Attach Policies:**
+   On the next screen, you will choose the policies to attach to this role. Depending on your permissions:
+
+   - If you have administrative permissions, select the "AdministratorAccess" policy.
+   
+   - If you have permission to allow full access to only the services used by OpenShift, select the policies named "openshift-vpc-controller-role-policy," "openshift-cloud-controller-manager-operator-cloud-credentials-policy," and "openshift-installer-as-iam-role-policy."
+
+   - If your security team requires strict control over permissions, you'll need to create custom IAM policies tailored to OpenShift's needs and attach those instead. While pre-existing policies like "AdministratorAccess" and "CloudWatchFullAccess" exist in AWS IAM, developing a policy that only allows what OpenShift needs is generally preferred for security reasons.
+
+6. **Review and Create Role:**
+   Review your selections, provide a name for the role, and click "Create role" to finalize the process.
+
+This IAM role, now attached to your EC2 instance jump host, will ensure that the necessary AWS resources are available for your OpenShift cluster deployment on AWS. Remember, the specific policies you attach should align with your organization's security protocols and the minimal permissions required by OpenShift.

@@ -1,0 +1,19 @@
+#  What Permissions are Required?
+
+== What Permissions are Required?
+
+When installing OpenShift clusters on AWS, the required IAM permissions can vary based on the OpenShift version. For this lab, OpenShift version 4.18.20 is used. To understand the various permissions required, refer to chapter 2.3 of the official documentation titled "Required AWS Permissions for the IAM User".
+
+There are three ways to acquire the necessary permissions for OpenShift installation:
+
+1. **Administrator Level Permissions**: This level grants full access to all AWS services. While it's straightforward, it's often not permitted by security teams due to its broad scope.
+
+2. **Full Permissions for AWS Services Used by OpenShift**: Permissions like EC2FullAccess and S3FullAccess provide access to the specific AWS services utilized by OpenShift. This method is more restrictive than the administrator level but still broader than necessary for OpenShift installation.
+
+3. **Only the Permissions Required for OpenShift Installation**: This is the most secure and commonly accepted method. It involves creating custom IAM policies that grant only the specific permissions OpenShift needs to function. This approach requires a deeper understanding of both OpenShift's requirements and AWS IAM policies.
+
+For this lab, we will be following the third method, creating IAM policies with only the permissions required for OpenShift installation. This ensures a secure setup while adhering to strict security protocols often enforced by customer security teams.
+
+**Next Steps:**
+
+Now that we understand the permissions required, let's proceed to create these IAM policies. Click "Next" and from the subsequent screen, choose the policies to attach to the role. Depending on the permissions you've been granted, select either "AdministratorAccess", the full service permissions, or the custom policies you've created. (In this lab, we'll be using the custom policy approach.)

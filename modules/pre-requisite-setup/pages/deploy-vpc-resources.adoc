@@ -1,0 +1,43 @@
+#  Deploy VPC Resources
+
+== Deploy VPC Resources
+
+In this section, we will guide you through the process of deploying Virtual Private Cloud (VPC) resources on Amazon Web Services (AWS). The VPC resources will serve as the foundational network infrastructure for our OpenShift Cluster on AWS.
+
+### Chapter 2: Deploy VPC Resources
+
+#### Pre-requisites
+
+Before proceeding, ensure that you have completed the following tasks:
+
+1. Provisioned an AWS Blank Environment.
+2. Understand and have access to the AWS Management Console.
+
+#### Step 1: Switch to the Preferred Region
+
+* Navigate to the AWS Management Console.
+* Switch to your preferred region. It is recommended to choose a region closest to you, preferably us-east-1, which has a minimum of three availability zones for high availability.
+
+#### Step 2: Access VPC Service
+
+* In the AWS console, search for "VPC" in the search bar and select the "VPC" service.
+
+#### Step 3: Familiarize with VPC Network Architecture
+
+Let's understand the network resources within the VPC that will be created:
+
+* **VPC (Virtual Private Cloud):** A VPC is a container that holds various AWS resources. It is assigned a CIDR block (in our case, 10.0.0.0/16), and resources within that VPC will hold an IP from this range.
+
+* **Internet Gateway:** An Internet Gateway is created and attached to the VPC, enabling eligible resources to have both ingress and egress to the internet through this gateway.
+
+* **Subnets:** The VPC is divided into subnets, and each subnet can only be mapped to a single availability zone. Resources created in a subnet will remain within the AZ where the subnet is mapped. There are two types of subnets: Public and Private.
+
+    * **Public Subnets:** Resources in public subnets can get direct ingress and egress to the internet if an Elastic IP is associated.
+
+    * **Private Subnets:** Resources in private subnets cannot get direct ingress or egress to the internet. They communicate with the internet through a NAT gateway or a VPN connection.
+
+#### Step 4: Create VPC Resources
+
+1. Click on "Your VPCs" in the VPC dashboard.
+2. Click on "Create VPC."
+3. Enter a name tag and select the CIDR block (e.g., 10

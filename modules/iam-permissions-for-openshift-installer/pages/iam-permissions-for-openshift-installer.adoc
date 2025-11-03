@@ -1,0 +1,9 @@
+#  IAM Permissions for Openshift Installer
+
+● The OpenShift Installer requires IAM permissions to deploy necessary resources in the AWS account for cluster functionality.
+● The required permissions depend on where the installer is run: from an external environment like a laptop or from within AWS, such as an EC2 instance.
+● For installations initiated from within AWS, create IAM roles with specific permissions rather than using traditional access keys.
+● In this lab, we focus on creating IAM policies for an EC2 instance, adhering to security team restrictions that only allow the permissions OpenShift needs.
+● The required AWS permissions for OpenShift installation vary by version; for OpenShift 4.18.20, refer to the official documentation for detailed permissions.
+● There are three methods to acquire necessary permissions: administrator-level access, full permissions for required AWS services, or only the permissions needed for OpenShift installation.
+● When creating the IAM role, select appropriate policies based on the granted permissions, such as "AdministratorAccess" for full permissions or service-specific permissions for restricted access.
