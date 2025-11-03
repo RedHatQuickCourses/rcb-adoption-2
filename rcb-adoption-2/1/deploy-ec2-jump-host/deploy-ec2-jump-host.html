@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Deploy EC2 Jump Host :: OCP ON AWS Hands On Lab</title>
+    <link rel="prev" href="../iam-permissions-for-openshift-installer/create-iam-role.html">
+    <link rel="next" href="../setup-the-bastion-ec2/setup-the-bastion-ec2.html">
+    <meta name="generator" content="Antora 3.1.3">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">OCP ON AWS Hands On Lab</a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rcb-adoption-2" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">OCP ON AWS Hands On Lab</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../pre-requisite-setup/pre-requisite-setup.html">Pre-requisite setup</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pre-requisite-setup/provision-aws-blank-environment.html">Provision AWS Blank Environment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pre-requisite-setup/deploy-vpc-resources.html">Deploy VPC Resources</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../iam-permissions-for-openshift-installer/iam-permissions-for-openshift-installer.html">IAM Permissions for Openshift Installer</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../iam-permissions-for-openshift-installer/what-permissions-are-required.html">What Permissions are Required?</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../iam-permissions-for-openshift-installer/create-iam-policies.html">Create IAM Policies</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../iam-permissions-for-openshift-installer/create-iam-role.html">Create IAM Role</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="deploy-ec2-jump-host.html">Deploy EC2 Jump Host</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="deploy-ec2-jump-host.html">Deploy EC2 Jump Host</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../setup-the-bastion-ec2/setup-the-bastion-ec2.html">Setup the Bastion EC2</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../setup-the-bastion-ec2/setup-the-bastion-ec2.html">Setup the Bastion EC2</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">OCP ON AWS Hands On Lab</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">OCP ON AWS Hands On Lab</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">OCP ON AWS Hands On Lab</a></li>
+    <li><a href="deploy-ec2-jump-host.html">Deploy EC2 Jump Host</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Deploy EC2 Jump Host</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>● In this chapter, you will learn to deploy an EC2 Jump Host, which serves as a secure intermediary for accessing other resources in the AWS environment.</p>
+</div>
+<div class="paragraph">
+<p>● Begin by navigating to the EC2 service in the AWS Management Console.</p>
+</div>
+<div class="paragraph">
+<p>● Click on "Advanced Details" and select the "openshift-bastion-role" under "IAM instance profile".</p>
+</div>
+<div class="paragraph">
+<p>● Proceed to launch the instance from the Summary page on the right side.</p>
+</div>
+<div class="paragraph">
+<p>● Once the instance is up and running, establish an SSH connection using the private key downloaded earlier. The public IP of the instance can be found in the AWS console after clicking on the instance.</p>
+</div>
+<div class="paragraph">
+<p>● The command to SSH into the instance is: <code>ssh -i &lt;path to the private key&gt; ec2-user@&lt;public ip&gt;</code></p>
+</div>
+<div class="paragraph">
+<p>● After successfully connecting, copy and save the pull secret to a file named <code>/home/ec2-user/pull-secret.txt</code> by visiting <a href="https://console.redhat.com/openshift/install/pull-secret" class="bare">https://console.redhat.com/openshift/install/pull-secret</a>. Keep this pull secret available for later use.#  Deploy EC2 Jump Host</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_deploy_ec2_jump_host"><a class="anchor" href="#_deploy_ec2_jump_host"></a>Deploy EC2 Jump Host</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In this section, we will deploy an EC2 instance that will serve as a jump host to access the private OpenShift cluster. This process involves the following steps:</p>
+</div>
+<div class="sect2">
+<h3 id="_chapter_4_deploy_ec2_jump_host"><a class="anchor" href="#_chapter_4_deploy_ec2_jump_host"></a>Chapter 4: Deploy EC2 Jump Host</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Access AWS Management Console</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>In the AWS Management Console, search for "EC2" and click on it.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Choose an Amazon Machine Image (AMI)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Click on "Advanced Details".</p>
+</li>
+<li>
+<p>Under "IAM instance profile", choose the "openshift-jump-role" that you created earlier.</p>
+</li>
+<li>
+<p>Click on "Launch Instance" from the Summary page on the right side.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Configure Instance Details</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Give a name for the EC2 instance, for example, "ocp-jump".</p>
+</li>
+<li>
+<p>Select "Amazon Linux 2 AMI (HVM), SSD Volume Type" under "Amazon Machine Image (AMI)".</p>
+</li>
+<li>
+<p>Choose "t2.large" under "Instance Type".</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Add Storage (if necessary)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Adjust the storage settings according to your needs. For most cases, the default settings should suffice.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Add Tags (optional)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Add metadata tags to the instance for better organization and identification.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Configure Security Group</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Create a new security group or select an existing one. Ensure that the following ports are open:</p>
+</li>
+<li>
+<p>SSH (Port 22) from your IP address (for secure access).</p>
+</li>
+<li>
+<p>Other ports as required by your OpenShift cluster (e.g., 6443 for the OpenShift API).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Review and Launch</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Review the instance configuration and launch the instance.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Create or Select a Key Pair</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>If you don&#8217;t have a key pair, create a new one. If you already have one, select it from the list. This key pair will be used to securely connect to your jump host.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Launch Instance</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Once everything is set, click on "Launch" to start the instance.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>After the instance is up and running, proceed to the next section to set it up as a bastion host for your OpenShift cluster. Remember to keep the private key file secure, as it is essential for accessing your jump host.</p>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="../iam-permissions-for-openshift-installer/create-iam-role.html">Create IAM Role</a></span>
+  <span class="next"><a href="../setup-the-bastion-ec2/setup-the-bastion-ec2.html">Setup the Bastion EC2</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>
